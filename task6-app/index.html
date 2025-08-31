@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 6 - Products/Buyers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Manage Products & Buyers</h1>
+
+<!-- Add / Create Form -->
+<form id="dataForm">
+    <select id="type">
+        <option value="products">Product</option>
+        <option value="buyers">Buyer</option>
+    </select>
+
+    <div id="inputs"></div>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<!-- 🔍 Search & Filters -->
+<h2>Search Records</h2>
+<input type="text" id="searchBar" placeholder="Search by name, category, location...">
+<select id="filterType">
+    <option value="all">All</option>
+    <option value="products">Products</option>
+    <option value="buyers">Buyers</option>
+</select>
+<button onclick="searchRecords()">Search</button>
+<button onclick="resetSearch()">Reset</button>
+
+<hr>
+
+<!-- Records List -->
+<h2>Records</h2>
+<ul id="list"></ul>
+
+<!-- ✏️ Update Form Modal -->
+<div id="updateModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h3>Edit Record</h3>
+        <form id="updateForm">
+            <input type="hidden" id="updateId">
+            <select id="updateType">
+                <option value="products">Product</option>
+                <option value="buyers">Buyer</option>
+            </select>
+            <div id="updateInputs"></div>
+            <button type="submit">Update</button>
+            <button type="button" onclick="closeUpdateModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
